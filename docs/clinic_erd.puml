@@ -1,0 +1,196 @@
+@startuml
+
+title Modelo Lógico - Sistema de Gestão de Clínica Médica
+
+hide circle
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+' ==========================
+' CORES
+' ==========================
+' Verde = Apoio
+' Azul = Pessoas
+' Amarelo = Atendimento
+' Rosa = Prescrição
+' Laranja = Exames
+
+' ==========================
+' TABELAS DE APOIO
+' ==========================
+
+entity "ENDERECO" as ENDERECO #D5F5E3 {
+    * id : INTEGER
+    --
+    logradouro : VARCHAR(200)
+    numero : VARCHAR(10)
+    complemento : VARCHAR(100)
+    bairro : VARCHAR(100)
+    cidade : VARCHAR(100)
+    uf : CHAR(2)
+    cep : CHAR(8)
+}
+
+entity "ESPECIALIDADE" as ESPECIALIDADE #D5F5E3 {
+    * id : INTEGER
+    --
+    nome : VARCHAR(100)
+}
+
+entity "TIPO_EXAME" as TIPO_EXAME #D5F5E3 {
+    * id : INTEGER
+    --
+    nome : VARCHAR(100)
+    descricao : TEXT
+}
+
+entity "MEDICAMENTO" as MEDICAMENTO #D5F5E3 {
+    * id : INTEGER
+    --
+    nome : VARCHAR(150)
+    principio_ativo : VARCHAR(150)
+    concentracao : VARCHAR(50)
+    forma_farm : VARCHAR(50)
+}
+
+' ==========================
+' PESSOAS
+' ==========================
+
+entity "PACIENTE" as PACIENTE #D6EAF8 {
+    * id : INTEGER
+    id_endereco : INTEGER <<FK>>
+    --
+    nome : VARCHAR(150)
+    cpf : CHAR(11)
+    data_nasc : DATE
+    sexo : CHAR(1)
+    telefone : VARCHAR(20)
+    email : VARCHAR(150)
+}
+
+entity "COLABORADOR" as COLABORADOR #D6EAF8 {
+    * id : INTEGER
+    id_endereco : INTEGER <<FK>>
+    --
+    nome : VARCHAR(150)
+    cpf : CHAR(11)
+    cargo : VARCHAR(80)
+    telefone : VARCHAR(20)
+    email : VARCHAR(150)
+}
+
+entity "PROFISSIONAL" as PROFISSIONAL #D6EAF8 {
+    * id : INTEGER
+    id_endereco : INTEGER <<FK>>
+    id_especialidade : INTEGER <<FK>>
+    --
+    nome : VARCHAR(150)
+    cpf : CHAR(11)
+    conselho_num : VARCHAR(20)
+    conselho_tipo : VARCHAR(10)
+    telefone : VARCHAR(20)
+    email : VARCHAR(150)
+}
+
+' ==========================
+' ATENDIMENTO
+' ==========================
+
+entity "AGENDAMENTO" as AGENDAMENTO #FCF3CF {
+    * id : INTEGER
+    id_paciente : INTEGER <<FK>>
+    id_profissional : INTEGER <<FK>>
+    id_colaborador : INTEGER <<FK>>
+    --
+    data_hora : TIMESTAMP
+    status : VARCHAR(20)
+    observacao : TEXT
+}
+
+entity "PRONTUARIO" as PRONTUARIO #FCF3CF {
+    * id : INTEGER
+    id_paciente : INTEGER <<FK>>
+    --
+    dt_abertura : DATE
+    observacoes : TEXT
+}
+
+entity "CONSULTA" as CONSULTA #FCF3CF {
+    * id : INTEGER
+    id_agendamento : INTEGER <<FK>>
+    id_prontuario : INTEGER <<FK>>
+    --
+    dt_consulta : DATE
+    anamnese : TEXT
+    diagnostico : TEXT
+    tratamento : TEXT
+    observacoes : TEXT
+}
+
+' ==========================
+' EXAMES
+' ==========================
+
+entity "EXAME" as EXAME #FDEBD0 {
+    * id : INTEGER
+    id_tipo_exame : INTEGER <<FK>>
+    id_consulta : INTEGER <<FK>>
+    --
+    descricao : TEXT
+    resultado : TEXT
+    dt_resultado : DATE
+    status : VARCHAR(20)
+}
+
+' ==========================
+' PRESCRIÇÃO
+' ==========================
+
+entity "RECEITA" as RECEITA #FADBD8 {
+    * id : INTEGER
+    id_consulta : INTEGER <<FK>>
+    --
+    dt_emissao : DATE
+    validade : INTEGER
+    observacoes : TEXT
+}
+
+entity "ITEM_RECEITA" as ITEM_RECEITA #FADBD8 {
+    * id : INTEGER
+    id_receita : INTEGER <<FK>>
+    id_medicamento : INTEGER <<FK>>
+    --
+    posologia : VARCHAR(200)
+    quantidade : INTEGER
+}
+
+' ==========================
+' RELACIONAMENTOS
+' ==========================
+
+ENDERECO ||--o{ PACIENTE
+ENDERECO ||--o{ COLABORADOR
+ENDERECO ||--o{ PROFISSIONAL
+
+ESPECIALIDADE ||--o{ PROFISSIONAL
+
+PACIENTE ||--o{ AGENDAMENTO
+PROFISSIONAL ||--o{ AGENDAMENTO
+COLABORADOR ||--o{ AGENDAMENTO
+
+PACIENTE ||--|| PRONTUARIO
+
+AGENDAMENTO ||--o| CONSULTA
+PRONTUARIO ||--o{ CONSULTA
+
+CONSULTA ||--o{ EXAME
+TIPO_EXAME ||--o{ EXAME
+
+CONSULTA ||--o{ RECEITA
+
+RECEITA ||--o{ ITEM_RECEITA
+MEDICAMENTO ||--o{ ITEM_RECEITA
+
+@enduml
