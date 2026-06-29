@@ -6,7 +6,6 @@ import java.util.List;
 import dao.MedicamentoDAO;
 import model.Medicamento;
 
-
 public class MedicamentoService {
 	
 	private final MedicamentoDAO medicamentoDAO;
