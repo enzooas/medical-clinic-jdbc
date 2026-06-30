@@ -4,56 +4,68 @@ import java.util.Scanner;
 
 public abstract class MenuBase {
 
-    protected final Scanner sc;
+	protected final Scanner sc;
 
-    protected MenuBase(Scanner sc) {
-        this.sc = sc;
-    }
+	protected MenuBase(Scanner sc) {
+		this.sc = sc;
+	}
 
-    protected int readInt(String message) {
+	protected int readInt(String message) {
 
-        while (true) {
-            System.out.print(message);
-            String value = sc.nextLine().trim();
+		while (true) {
+			System.out.print(message);
+			String value = sc.nextLine().trim();
 
-            try {
-                int number = Integer.parseInt(value);
+			try {
+				int number = Integer.parseInt(value);
 
-                if (number < 0) {
-                    System.out.println("Digite um número maior ou igual a zero.");
-                    continue;
-                }
-                return number;
-            } catch (NumberFormatException e) {
-                System.out.println("Entrada inválida. Digite um número inteiro.");
-            }
-        }
-    }
+				if (number < 0) {
+					System.out.println("Digite um número maior ou igual a zero.");
+					continue;
+				}
+				return number;
+			} catch (NumberFormatException e) {
+				System.out.println("Entrada inválida. Digite um número inteiro.");
+			}
+		}
+	}
 
-    protected String readText(String message) {
+	protected String readText(String message) {
 
-        while (true) {
-            System.out.print(message);
-            String text = sc.nextLine().trim();
+		while (true) {
+			System.out.print(message);
+			String text = sc.nextLine().trim();
 
-            if (!text.isBlank()) {
-                return text;
-            }
-            System.out.println("O campo não pode ficar vazio.");
-        }
-    }
+			if (!text.isBlank()) {
+				return text;
+			}
+			System.out.println("O campo não pode ficar vazio.");
+		}
+	}
 
-    protected void pause() {
+	protected void pause() {
 
-        System.out.println("\nPressione ENTER para continuar...");
-        sc.nextLine();
-    }
+		System.out.println();
+		System.out.println("Pressione ENTER para continuar...");
+		sc.nextLine();
+	}
 
-    protected void printHeader(String title) {
+	protected void printHeader(String title) {
 
-        System.out.println();
-        System.out.println("======================================");
-        System.out.println(" " + title.toUpperCase());
-        System.out.println("======================================");
-    }
+		System.out.println();
+		System.out.println("======================================");
+		System.out.println(" " + title.toUpperCase());
+		System.out.println("======================================");
+	}
+
+	protected void printMenu(String title, String... options) {
+
+		printHeader(title);
+
+		for (String option : options) {
+			System.out.println(option);
+		}
+	}
+	
+	public abstract void exibirMenu();
 }

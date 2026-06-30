@@ -5,12 +5,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
 import connection.ConnectionFactory;
 import model.TipoExame;
 
 public class TipoExameDAO {
 
+	private static final String SQL_LIST = "SELECT * FROM tipo_exame ORDER BY nome";
     private static final String SQL_BY_ID = "SELECT * FROM tipo_exame WHERE id = ?";
     private static final String SQL_INSERT = """
             INSERT INTO tipo_exame(nome, descricao)
@@ -23,6 +26,18 @@ public class TipoExameDAO {
             """;
     private static final String SQL_DELETE = "DELETE FROM tipo_exame WHERE id = ?";
 
+    public List<TipoExame> listarTodos() throws SQLException {
+        List<TipoExame> lista = new ArrayList<>();
+        try (Connection conn = ConnectionFactory.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_LIST);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+            	lista.add(mapRow(rs));
+            }
+        }
+        return lista;
+    }
+    
     public TipoExame buscarPorId(int id) throws SQLException {
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(SQL_BY_ID)) {

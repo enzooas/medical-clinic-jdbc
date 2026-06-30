@@ -16,6 +16,7 @@ public class PacienteMenu extends MenuBase {
         this.pacienteService = pacienteService;
     }
 
+    @Override
     public void exibirMenu() {
 
         int option;
@@ -52,19 +53,19 @@ public class PacienteMenu extends MenuBase {
             }
         } while (option != 0);
     }
-
     private void showMenu() {
-
-        printHeader("Pacientes");
-
-        System.out.println("1 - Listar");
-        System.out.println("2 - Buscar por ID");
-        System.out.println("3 - Cadastrar");
-        System.out.println("4 - Atualizar");
-        System.out.println("5 - Excluir");
-        System.out.println("0 - Voltar");
+    
+    	printMenu(
+        	    "Pacientes",
+        	    "1 - Listar",
+        	    "2 - Buscar por ID",
+        	    "3 - Cadastrar",
+        	    "4 - Atualizar",
+        	    "5 - Excluir",
+        	    "0 - Voltar"
+        );
     }
-
+    
     private void listarPacientes() {
 
         try {
@@ -76,7 +77,7 @@ public class PacienteMenu extends MenuBase {
             }
 
             for (Paciente paciente : pacientes) {
-                System.out.println("--------------------------------------");
+                System.out.println("========================================");
                 System.out.println(paciente);
             }
         } catch (SQLException e) {
@@ -95,7 +96,7 @@ public class PacienteMenu extends MenuBase {
                 System.out.println("Paciente não encontrado.");
                 return;
             }
-            System.out.println("--------------------------------------");
+            System.out.println("========================================");
             System.out.println(paciente);
 
         } catch (IllegalArgumentException e) {
@@ -117,7 +118,8 @@ public class PacienteMenu extends MenuBase {
 
             int id = pacienteService.cadastrar(paciente);
 
-            System.out.println("\nPaciente cadastrado com sucesso!");
+            System.out.println();
+            System.out.println("Paciente cadastrado com sucesso!");
             System.out.println("ID: " + id);
             
         } catch (IllegalArgumentException e) {
@@ -141,7 +143,8 @@ public class PacienteMenu extends MenuBase {
                 return;
             }
 
-            System.out.println("\nDeixe em branco para manter o valor atual.");
+            System.out.println();
+            System.out.println("Deixe em branco para manter o valor atual.");
 
             System.out.println("Nome atual: " + paciente.getNome());
             
@@ -162,7 +165,8 @@ public class PacienteMenu extends MenuBase {
             }
 
             pacienteService.atualizar(paciente);
-            System.out.println("\nPaciente atualizado com sucesso.");
+            System.out.println();
+            System.out.println("Paciente atualizado com sucesso.");
 
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
@@ -185,7 +189,8 @@ public class PacienteMenu extends MenuBase {
             }
             System.out.println(paciente);
 
-            String resposta = readText("\nConfirma exclusão? (S/N): ");
+            System.out.println();
+            String resposta = readText("Confirma exclusão? (S/N): ");
 
             if (resposta.equalsIgnoreCase("S")) {
                 pacienteService.excluir(id);

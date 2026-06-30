@@ -1,6 +1,7 @@
 package service;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import dao.TipoExameDAO;
 import model.TipoExame;
@@ -12,6 +13,10 @@ public class TipoExameService {
 	public TipoExameService() {
 		this.tipoExameDAO = new TipoExameDAO();
 	}
+	
+	public List<TipoExame> listarTodos() throws SQLException {
+        return tipoExameDAO.listarTodos();
+    }
 	
 	public TipoExame buscarPorId(int id) throws SQLException {
 		if (id <= 0) {
